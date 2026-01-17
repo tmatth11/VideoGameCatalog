@@ -1,0 +1,54 @@
+@VideoGameCatalog_HostAddress = https://localhost:7001
+
+GET {{VideoGameCatalog_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{VideoGameCatalog_HostAddress}}/api/videogames
+
+###
+
+POST {{VideoGameCatalog_HostAddress}}/api/videogames
+Content-Type: application/json
+{
+  "title": "Half-Life 2",
+  "platform": "PC",
+  "price": 5.99,
+  "status": "Played"
+}
+
+###
+
+@id=2
+GET {{VideoGameCatalog_HostAddress}}/api/videogames/{{id}}
+
+###
+
+GET {{VideoGameCatalog_HostAddress}}/api/videogames/status/Played
+
+###
+
+PUT {{VideoGameCatalog_HostAddress}}/api/videogames/{{id}}
+Content-Type: application/json
+{
+    "title": "Half-Life",
+    "platform": "PC",
+    "price": 2.99,
+    "status": 2
+}
+
+###
+
+DELETE {{VideoGameCatalog_HostAddress}}/api/videogames/{{id}}
+
+###
+
+PATCH {{VideoGameCatalog_HostAddress}}/api/videogames/change-status/{{id}}
+Content-Type: application/json
+
+{
+  "status": "WillPlay"
+}
+
+###
